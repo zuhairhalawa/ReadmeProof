@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 /* Runs compiled tests with the built-in node:test runner. Test files are passed
-   explicitly so behaviour is identical on Node 20, 22 and 24 (glob semantics differ). */
+   explicitly so behaviour is identical on every supported Node version (glob semantics differ). */
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const testDir = join(root, '.test-build', 'test');
 

@@ -14,7 +14,7 @@ $ npm test
 $ npm run build
 ```
 
-Requirements: Node.js 20, 22 or 24. Docker is optional (only the isolation tests need it).
+Requirements: Node.js 20 or later (CI tests 20, 22, 24 and 26). Docker is optional (only the isolation tests need it).
 
 ## Scripts
 
@@ -79,7 +79,7 @@ Never describe isolation as verified in a PR unless the integration tests actual
 
 - Keep changes focused; update README, SECURITY.md and CHANGELOG.md when behaviour or guarantees change.
 - `npm run typecheck`, `npm test`, `npm run build` and `npm run pack:smoke` must pass on Linux, macOS and Windows
-  (CI runs the matrix on Node 20, 22 and 24).
+  (CI runs the matrix on Node 20, 22, 24 and 26).
 - Source files are ASCII; use escape sequences for special characters.
 
 By contributing you agree that your contributions are licensed under the MIT License.
