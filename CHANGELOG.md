@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+No change to the tool's behaviour or to the contents of the published package. These are project infrastructure
+changes.
+
+### Added
+
+- `npm run coverage`: the test suite with Node's built-in coverage over `src/`, written to `coverage/lcov.info` and
+  `coverage/coverage-summary.json`. Coverage is reported in CI, not gated.
+- CI: a job that runs `npm audit --audit-level=moderate` and the coverage run with Docker required; CodeQL analysis of
+  the sources and workflows; an OpenSSF Scorecard workflow; Dependabot updates for npm and GitHub Actions.
+- A release workflow that stages the package on npm through trusted publishing, with provenance. It is switched off
+  until a maintainer enables it (see `docs/RELEASING.md`).
+- `CODE_OF_CONDUCT.md`, `CITATION.cff` and `docs/RELEASING.md`.
+
+### Changed
+
+- CI also tests Node.js 26. GitHub Actions are pinned to full commit SHAs and no longer leave the job token in the
+  checkout.
+- `CONTRIBUTING.md` says where to report problems and that changes go through pull requests against `main`.
+
 ## [0.1.0] - 2026-10-27
 
 First release (MVP).

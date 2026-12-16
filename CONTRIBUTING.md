@@ -1,7 +1,18 @@
 # Contributing
 
 Thanks for helping make READMEs more trustworthy. This project treats README contents as **untrusted input**; please
-keep that in mind with every change.
+keep that in mind with every change. Everyone taking part is expected to follow the
+[code of conduct](CODE_OF_CONDUCT.md).
+
+## Reporting problems and proposing changes
+
+- **Bugs, wrong findings, feature ideas:** open an issue at <https://github.com/zuhairhalawa/ReadmeProof/issues>.
+  Include the readmeproof version (`readmeproof --version`), your OS, Node.js and Docker versions, the command you ran
+  and the smallest README that shows the problem. Remove anything private first.
+- **Security problems in readmeproof itself:** do not open an issue. Follow [SECURITY.md](SECURITY.md).
+- **Changes:** this project uses GitHub pull requests against `main`. For anything larger than a small fix, open an
+  issue first so the approach can be agreed before you write code. The requirements for a pull request are listed
+  under [Pull requests](#pull-requests) below.
 
 ## Setup
 
@@ -14,7 +25,7 @@ $ npm test
 $ npm run build
 ```
 
-Requirements: Node.js 20, 22 or 24. Docker is optional (only the isolation tests need it).
+Requirements: Node.js 20 or later (CI tests 20, 22, 24 and 26). Docker is optional (only the isolation tests need it).
 
 ## Scripts
 
@@ -24,8 +35,12 @@ Requirements: Node.js 20, 22 or 24. Docker is optional (only the isolation tests
 | `npm test` | Compile everything to `.test-build/` and run the `node:test` suite |
 | `npm run build` | Compile `src/` to `dist/` |
 | `npm run pack:smoke` | Pack, install into a fresh temp project, run the installed executable, inspect the tarball |
+| `npm run coverage` | Run the suite with Node's built-in coverage over `src/` (Node 22 or later); writes `coverage/lcov.info` and `coverage/coverage-summary.json` |
 
 Run a compact failure-only view of an already compiled test run with `node scripts/run-tests.mjs --compact`.
+
+Coverage is measured and shown in the CI run summary. There is no coverage threshold; the number is information, not a
+gate. It only counts modules that a test loads, and it is lower without Docker because the real-container tests skip.
 
 ## Layout
 
@@ -79,7 +94,7 @@ Never describe isolation as verified in a PR unless the integration tests actual
 
 - Keep changes focused; update README, SECURITY.md and CHANGELOG.md when behaviour or guarantees change.
 - `npm run typecheck`, `npm test`, `npm run build` and `npm run pack:smoke` must pass on Linux, macOS and Windows
-  (CI runs the matrix on Node 20, 22 and 24).
+  (CI runs the matrix on Node 20, 22, 24 and 26).
 - Source files are ASCII; use escape sequences for special characters.
 
 By contributing you agree that your contributions are licensed under the MIT License.

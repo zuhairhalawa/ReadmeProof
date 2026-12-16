@@ -41,6 +41,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "node scripts/clean.mjs dist && tsc -p tsconfig.build.json",
     "test": "node scripts/clean.mjs .test-build && tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
+    "coverage": "node scripts/clean.mjs .test-build coverage && tsc -p tsconfig.test.json && node scripts/run-tests.mjs --coverage",
     "test:docker": "node scripts/clean.mjs .test-build && tsc -p tsconfig.test.json && node scripts/docker-proof.mjs",
     "pack:smoke": "node scripts/pack-smoke.mjs",
     "prepack": "npm run build"
