@@ -24,8 +24,12 @@ Requirements: Node.js 20 or later (CI tests 20, 22, 24 and 26). Docker is option
 | `npm test` | Compile everything to `.test-build/` and run the `node:test` suite |
 | `npm run build` | Compile `src/` to `dist/` |
 | `npm run pack:smoke` | Pack, install into a fresh temp project, run the installed executable, inspect the tarball |
+| `npm run coverage` | Run the suite with Node's built-in coverage over `src/` (Node 22 or later); writes `coverage/lcov.info` and `coverage/coverage-summary.json` |
 
 Run a compact failure-only view of an already compiled test run with `node scripts/run-tests.mjs --compact`.
+
+Coverage is measured and shown in the CI run summary. There is no coverage threshold; the number is information, not a
+gate. It only counts modules that a test loads, and it is lower without Docker because the real-container tests skip.
 
 ## Layout
 

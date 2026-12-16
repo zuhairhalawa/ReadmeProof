@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -37,6 +37,54 @@ if (compact) {
   });
   console.log(lines.join('\n'));
   process.exit(out.status ?? 1);
+}
+if (process.argv.includes('--coverage')) {
+  /* Coverage mode (npm run coverage): Node's built-in coverage, no extra dependency. Source maps map the
+     compiled .test-build files back to src/*.ts, and only src/ is measured. Only modules that a test
+     loads are measured (src/bin.ts and src/index.ts are entry points that no test imports). The numbers are
+     reported, never gated. Needs Node 22 or later. Writes coverage/lcov.info and coverage/coverage-summary.json. */
+  const covDir = join(root, 'coverage');
+  mkdirSync(covDir, { recursive: true });
+  const lcovPath = join(covDir, 'lcov.info');
+  const res = spawnSync(
+    process.execPath,
+    [
+      '--test',
+      '--experimental-test-coverage',
+      '--enable-source-maps',
+      /* Measure src/ only (Node 22 would otherwise also count the test files). Node 24 matches the source-mapped
+         path, Node 22 the compiled path, and a glob ** does not enter the dot directory .test-build. */
+      '--test-coverage-include=**/src/**',
+      '--test-coverage-include=**/.test-build/src/**',
+      '--test-reporter=spec',
+      '--test-reporter-destination=stdout',
+      '--test-reporter=lcov',
+      `--test-reporter-destination=${lcovPath}`,
+      ...files,
+    ],
+    { stdio: 'inherit', cwd: root },
+  );
+  if (res.status !== 0 || !existsSync(lcovPath)) process.exit(res.status || 1);
+  const total = { lines: [0, 0], branches: [0, 0], functions: [0, 0] };
+  const keys = { LF: ['lines', 1], LH: ['lines', 0], BRF: ['branches', 1], BRH: ['branches', 0], FNF: ['functions', 1], FNH: ['functions', 0] };
+  let measured = 0;
+  for (const line of readFileSync(lcovPath, 'utf8').split('\n')) {
+    if (line.startsWith('SF:')) measured++;
+    const m = /^([A-Z]+):(\d+)$/.exec(line.trim());
+    const k = m && keys[m[1]];
+    if (k) total[k[0]][k[1]] += Number(m[2]);
+  }
+  const summary = { files: measured };
+  for (const [name, [covered, all]] of Object.entries(total)) {
+    summary[name] = { covered, total: all, pct: all === 0 ? null : Math.round((covered / all) * 10000) / 100 };
+  }
+  writeFileSync(join(covDir, 'coverage-summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  console.log(`\ncoverage of ${measured} source files (from coverage/lcov.info):`);
+  for (const name of ['lines', 'branches', 'functions']) {
+    const s = summary[name];
+    console.log(`  ${name.padEnd(9)} ${s.covered}/${s.total} (${s.pct}%)`);
+  }
+  process.exit(0);
 }
 const res = spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit', cwd: root });
 process.exit(res.status ?? 1);
