@@ -1,7 +1,18 @@
 # Contributing
 
 Thanks for helping make READMEs more trustworthy. This project treats README contents as **untrusted input**; please
-keep that in mind with every change.
+keep that in mind with every change. Everyone taking part is expected to follow the
+[code of conduct](CODE_OF_CONDUCT.md).
+
+## Reporting problems and proposing changes
+
+- **Bugs, wrong findings, feature ideas:** open an issue at <https://github.com/zuhairhalawa/ReadmeProof/issues>.
+  Include the readmeproof version (`readmeproof --version`), your OS, Node.js and Docker versions, the command you ran
+  and the smallest README that shows the problem. Remove anything private first.
+- **Security problems in readmeproof itself:** do not open an issue. Follow [SECURITY.md](SECURITY.md).
+- **Changes:** this project uses GitHub pull requests against `main`. For anything larger than a small fix, open an
+  issue first so the approach can be agreed before you write code. The requirements for a pull request are listed
+  under [Pull requests](#pull-requests) below.
 
 ## Setup
 
