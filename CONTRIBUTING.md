@@ -18,7 +18,7 @@ keep that in mind with every change. Everyone taking part is expected to follow 
 
 ```console
 $ git clone https://github.com/zuhairhalawa/ReadmeProof.git
-$ cd readmeproof
+$ cd ReadmeProof
 $ npm install
 $ npm run typecheck
 $ npm test
