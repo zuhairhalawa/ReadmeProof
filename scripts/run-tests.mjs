@@ -56,6 +56,9 @@ if (process.argv.includes('--coverage')) {
          path, Node 22 the compiled path, and a glob ** does not enter the dot directory .test-build. */
       '--test-coverage-include=**/src/**',
       '--test-coverage-include=**/.test-build/src/**',
+      /* A checkout under a directory named src (for example ~/src/ReadmeProof) would otherwise also match
+         node_modules, whose source maps point at files that do not exist locally. */
+      '--test-coverage-exclude=**/node_modules/**',
       '--test-reporter=spec',
       '--test-reporter-destination=stdout',
       '--test-reporter=lcov',
