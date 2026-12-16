@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: ReadmeProof
+abstract: >-
+  Command-line tool that checks whether the instructions in a README actually work. Static checks of links,
+  anchors, referenced files, package scripts and package names run offline; optional verification runs README
+  code blocks only inside disposable, locked-down Docker containers.
+authors:
+  - family-names: Halawa
+    given-names: Zuhair
+repository-code: "https://github.com/zuhairhalawa/ReadmeProof"
+url: "https://github.com/zuhairhalawa/ReadmeProof"
+license: MIT
+version: 0.1.0
+date-released: "2026-10-27"
+keywords:
+  - README
+  - documentation testing
+  - Markdown
+  - Docker
+  - command-line tool
