@@ -319,6 +319,12 @@ copy is refused if it would be your home directory or a filesystem root.
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Related
+
+The [README & Install Guide Kit](https://ko-fi.com/s/f6a085a113?utm_source=readmeproof&utm_medium=github&utm_campaign=kits-launch)
+(paid) covers the writing side: five templates, a review checklist with a bad and a good example for each item, and
+a worked example of a README before and after review.
+
 ## License
 
 [MIT](LICENSE)
